@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Translator Settings</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter&family=Roboto&family=Georgia&family=Nunito&family=Raleway&family=Montserrat&family=Source+Sans+Pro&family=Quicksand&family=Oxygen&display=swap">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- Header / Logo -->
+    <header class="header">
+      <h1 style="background-color: #006F77; color: white; gap: 18px; height: 60px; width: full; border-radius: 20px;">
+        <svg style=" padding:6px ; border-radius:inherit;  background-color: white;" width="33" height="32"
+          viewBox="0 0 33 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path style="border-radius: 100px;"
+            d="M26.0805 2.66667C26.7877 2.66667 27.466 2.94762 27.9661 3.44771C28.4662 3.94781 28.7472 4.62609 28.7472 5.33333V21.3333C28.7472 22.0406 28.4662 22.7189 27.9661 23.2189C27.466 23.719 26.7877 24 26.0805 24H23.4138V26.6667C23.4138 27.3739 23.1329 28.0522 22.6328 28.5523C22.1327 29.0524 21.4544 29.3333 20.7472 29.3333H7.41382C6.70658 29.3333 6.0283 29.0524 5.5282 28.5523C5.02811 28.0522 4.74715 27.3739 4.74715 26.6667V10.6667C4.74715 9.95942 5.02811 9.28114 5.5282 8.78105C6.0283 8.28095 6.70658 8 7.41382 8H10.0805V5.33333C10.0805 4.62609 10.3614 3.94781 10.8615 3.44771C11.3616 2.94762 12.0399 2.66667 12.7472 2.66667H26.0805ZM14.0805 20H11.4138C11.074 20.0004 10.7471 20.1305 10.5 20.3638C10.2529 20.5971 10.1042 20.9159 10.0843 21.2552C10.0643 21.5944 10.1747 21.9285 10.3928 22.1891C10.611 22.4497 10.9204 22.6172 11.2578 22.6573L11.4138 22.6667H14.0805C14.4203 22.6663 14.7472 22.5362 14.9943 22.3029C15.2414 22.0696 15.3901 21.7507 15.4101 21.4115C15.43 21.0722 15.3196 20.7382 15.1015 20.4776C14.8833 20.217 14.5739 20.0495 14.2365 20.0093L14.0805 20ZM26.0805 5.33333H12.7472V8H20.7472C21.4544 8 22.1327 8.28095 22.6328 8.78105C23.1329 9.28114 23.4138 9.95942 23.4138 10.6667V21.3333H26.0805V5.33333ZM16.7472 14.6667H11.4138C11.0602 14.6667 10.7211 14.8071 10.471 15.0572C10.221 15.3072 10.0805 15.6464 10.0805 16C10.0805 16.3536 10.221 16.6928 10.471 16.9428C10.7211 17.1929 11.0602 17.3333 11.4138 17.3333H16.7472C17.1008 17.3333 17.4399 17.1929 17.69 16.9428C17.94 16.6928 18.0805 16.3536 18.0805 16C18.0805 15.6464 17.94 15.3072 17.69 15.0572C17.4399 14.8071 17.1008 14.6667 16.7472 14.6667Z"
+            fill="#006F77" />
+        </svg>
+
+
+        Tap 2 Translate
+      </h1>
+    </header>
+
+    <!-- General Settings -->
+    <section>
+      <h2 style="color: #5D5D5D; font-size: 17px; font-weight: bold;">General</h2>
+      <div class="setting">
+        <label for="enableTranslator" class="label">Enable inline translation</label>
+        <input type="checkbox" id="enableTranslator" />
+      </div>
+      <div class="setting">
+        <label for="autoTranslate" class="label">Auto-Translate</label>
+        <input type="checkbox" id="autoTranslate" />
+      </div>
+      <div id="languageSelectors" class="language-selectors hidden"></div>
+    </section>
+
+    <!-- Quick Translate -->
+    <section id="quickTranslate">
+      <h2>Quick Translate</h2>
+
+      <div class="lang-select">
+        <div>
+          <label for="fromLanguage">From</label>
+          <select id="fromLanguage"> <!-- KEEP ORIGINAL OPTIONS -->
+            <option value="auto">Auto Detect</option>
+            <option value="en">English</option>
+            <option value="ur">Urdu</option>
+            <option value="hi">Hindi</option>
+            <option value="ar">Arabic</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="zh">Chinese</option>
+            <option value="ru">Russian</option>
+            <option value="pt">Portuguese</option>
+            <option value="it">Italian</option>
+            <option value="ja">Japanese</option>
+            <option value="ko">Korean</option>
+            <option value="fa">Persian</option>
+            <option value="tr">Turkish</option>
+            <option value="pl">Polish</option>
+            <option value="nl">Dutch</option>
+            <option value="ro">Romanian</option>
+            <option value="uk">Ukrainian</option>
+            <option value="cs">Czech</option>
+            <option value="sv">Swedish</option>
+            <option value="hu">Hungarian</option>
+            <option value="el">Greek</option>
+            <option value="id">Indonesian</option>
+            <option value="bn">Bengali</option>
+            <option value="ta">Tamil</option>
+            <option value="te">Telugu</option>
+            <option value="ml">Malayalam</option>
+            <option value="vi">Vietnamese</option>
+            <option value="th">Thai</option>
+            <option value="he">Hebrew</option>
+            <option value="no">Norwegian</option>
+            <option value="fi">Finnish</option>
+            <option value="sr">Serbian</option>
+            <option value="da">Danish</option>
+            <option value="bg">Bulgarian</option>
+            <option value="hr">Croatian</option>
+            <option value="sk">Slovak</option>
+            <option value="sl">Slovenian</option>
+            <option value="lt">Lithuanian</option>
+            <option value="lv">Latvian</option>
+            <option value="et">Estonian</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="targetLanguage">To</label>
+          <select id="targetLanguage"> <!-- KEEP ORIGINAL OPTIONS -->
+            <option value="en">English</option>
+            <option value="ur">Urdu</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="hi">Hindi</option>
+            <option value="zh">Chinese</option>
+            <option value="ru">Russian</option>
+            <option value="pt">Portuguese</option>
+            <option value="it">Italian</option>
+            <option value="ja">Japanese</option>
+            <option value="ko">Korean</option>
+            <option value="fa">Persian</option>
+            <option value="tr">Turkish</option>
+            <option value="pl">Polish</option>
+            <option value="nl">Dutch</option>
+            <option value="ro">Romanian</option>
+            <option value="uk">Ukrainian</option>
+            <option value="cs">Czech</option>
+            <option value="sv">Swedish</option>
+            <option value="hu">Hungarian</option>
+            <option value="el">Greek</option>
+            <option value="id">Indonesian</option>
+            <option value="bn">Bengali</option>
+            <option value="ta">Tamil</option>
+            <option value="te">Telugu</option>
+            <option value="ml">Malayalam</option>
+            <option value="vi">Vietnamese</option>
+            <option value="th">Thai</option>
+            <option value="he">Hebrew</option>
+            <option value="no">Norwegian</option>
+            <option value="fi">Finnish</option>
+            <option value="sr">Serbian</option>
+            <option value="da">Danish</option>
+            <option value="bg">Bulgarian</option>
+            <option value="hr">Croatian</option>
+            <option value="sk">Slovak</option>
+            <option value="sl">Slovenian</option>
+            <option value="lt">Lithuanian</option>
+            <option value="lv">Latvian</option>
+            <option value="et">Estonian</option>
+          </select>
+
+        </div>
+
+      </div>
+      <div style="display: flex; gap: 10px;">
+  <!-- Input box with counter outside -->
+  <div style="width: 50%;">
+    <label for="Enter Text">Enter Text</label>
+    <textarea 
+      style="margin-top: 10px; width: 100%; box-sizing: border-box;" 
+      id="inputText" 
+      rows="4" 
+      placeholder="Type your text..."></textarea>
+    
+    <!-- Character counter outside -->
+    <div id="charCount" 
+         style="margin-top: 4px; font-size: 12px; color: gray; text-align: right;">
+      0/1000
+    </div>
+  </div>
+
+  <!-- Output box -->
+  <div style="width: 50%;">
+    <label for="Translated Text">Translated Text</label>
+    <textarea 
+      style="margin-top: 11px; width: 100%; box-sizing: border-box;" 
+      disabled 
+      id="outputText" 
+      class="output-box" 
+      placeholder="Translated Text..."></textarea>
+  </div>
+</div>
+      <button id="translateBtn">Translate</button>
+    </section>
+
+    <div style="display: flex; margin-top: 15px;">
+      <div style="width: 50%;">
+        <button id="toggleAppearance" style="background-color: #006F77; color: white; font-size: 13px; height: 38px;"
+          class="toggle-section-btn">Show Appearance</button>
+      </div>
+      <div style="width: 50%;">
+        <button id="toggleAdvanced" style="background-color: #006F77; color: white; font-size: 13px; height: 38px;"
+          class="toggle-section-btn">Show Advanced </button>
+      </div>
+    </div>
+    <!-- Appearance Settings -->
+    <section id="appearanceSection" class="settings-panel hidden">
+      <h2>Appearance</h2>
+      <div class="setting">
+        <label for="darkMode">Dark Mode</label>
+        <input type="checkbox" id="darkMode" />
+      </div>
+
+      <div class="setting">
+        <label for="styleSelect">Style</label>
+        <select id="styleSelect">
+          <option value="default">Default</option>
+          <option value="cloudy">Cloudy</option>
+          <option value="glassy">Glassy</option>
+          <option value="bubble">Bubble</option>
+          <option value="chatbox">Chatbox</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+
+      <div class="setting" style="margin-top: 10px;">
+        <label for="fontSelect">Font</label>
+        <select id="fontSelect">
+          <option value="Poppins">Poppins</option>
+          <option value="Inter">Inter</option>
+          <option value="Roboto">Roboto</option>
+          <option value="Georgia">Georgia</option>
+          <option value="Nunito">Nunito</option>
+          <option value="Raleway">Raleway</option>
+          <option value="Montserrat">Montserrat</option>
+          
+        </select>
+      </div>
+    </section>
+
+    <!-- Advanced Settings -->
+    <section id="advancedSection" class="settings-panel hidden">
+      <h2>Advanced</h2>
+      <div class="setting">
+        <label for="showCopy">Show Copy Button</label>
+        <input type="checkbox" id="showCopy" />
+      </div>
+      <div class="setting">
+        <label for="showSpeaker">Show Speaker Button</label>
+        <input type="checkbox" id="showSpeaker" />
+      </div>
+    </section>
+
+    <div id="status">Changes saved</div>
+    <button id="resetBtn">Reset to Default</button>
+  </div>
+
+  <script src="popup.js" defer></script>
+</body>
+
+</html>
